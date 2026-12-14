@@ -1,0 +1,94 @@
+{
+  "name": "jiuxiao-ledger",
+  "version": "1.0.0",
+  "description": "社区个人工作资料管理 - 本地桌面客户端",
+  "main": "main.js",
+  "author": "木狐禅",
+  "license": "MIT",
+  "homepage": "https://github.com/muhuchan/muhuchan-jiuxiao-ledger#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhuchan/muhuchan-jiuxiao-ledger.git"
+  },
+  "bugs": {
+    "url": "https://github.com/muhuchan/muhuchan-jiuxiao-ledger/issues"
+  },
+  "keywords": [
+    "electron",
+    "ledger",
+    "community",
+    "offline",
+    "desktop"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icon": "node build/gen-icon.js",
+    "portable": "node build/make-portable.js",
+    "test": "node test/store.test.js",
+    "test:ui": "node test/e2e.js",
+    "test:real": "node test/realdata.js",
+    "test:due": "node test/due.test.js",
+    "test:fix": "node test/fix.test.js",
+    "test:merge": "node test/merge.test.js",
+    "test:hukou": "node test/hukou.test.js",
+    "test:visit": "node test/visit.test.js",
+    "dist": "node build/pack.js --win && node build/sync-archive.js --no-build && node build/make-upload-assets.js",
+    "dist:dir": "node build/pack.js --win --dir",
+    "release": "node build/pack.js --win && node build/sync-archive.js --no-build && node build/make-upload-assets.js",
+    "sync": "node build/sync-archive.js --no-build",
+    "upload-assets": "node build/make-upload-assets.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "cn.community.ledger",
+    "productName": "社区个人工作资料管理",
+    "copyright": "Copyright © 2026 木狐禅",
+    "directories": {
+      "output": "build/out",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "store.js",
+      "package.json",
+      "renderer/**/*",
+      "vendor/**/*",
+      "!build/**/*",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "asarUnpack": [],
+    "compression": "normal",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "社区个人工作资料管理-${version}-${arch}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "社区个人工作资料管理",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "社区个人工作资料管理-安装版-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "社区个人工作资料管理-免安装版-${version}.${ext}"
+    }
+  }
+}

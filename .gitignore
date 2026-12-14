@@ -1,0 +1,55 @@
+# ---------- 依赖与构建产物 ----------
+node_modules/
+app/node_modules/
+build/out/
+app/build/out/
+dist/
+app/dist/
+
+# ---------- 本机数据（绝不入库） ----------
+社区台账/
+社区台账-*/
+backups/
+photos/
+*.json.bak
+settings.json
+
+# ---------- 历史备份与临时目录 ----------
+_backup_v01/
+app/_backup_v01/
+.bak-before-merge/
+.tmp-upg/
+
+# ---------- 个人工作区记忆 ----------
+.workbuddy/
+
+# ---------- 工作产物与早期原型（不进开源仓库） ----------
+outputs/
+九小场所巡查台账.html
+九小场所巡查台账_原型备份.html
+
+# ---------- 日志与系统文件 ----------
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---------- 编辑器 ----------
+.vscode/
+.idea/
+*.swp
+*.sublime-workspace
+
+# ---------- 发行包（走 GitHub Releases，不进仓库） ----------
+*.exe
+*.asar
+*.zip
+
+# ---------- 证书与密钥 ----------
+*.pem
+*.key
+*.pfx
+*.p12
+
+# ---------- 发版状态（记的是本机发布目录路径，各人自己生成） ----------
+app/build/release/state.json
